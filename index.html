@@ -311,6 +311,90 @@
     .flinks a{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#bbb;text-decoration:none;}
     .flinks a:hover{color:#1c1c1a;}
     .fc{font-size:10px;color:#ccc;letter-spacing:.06em;}
+
+    /* MOBİL */
+    .nav-burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;margin-left:.3rem;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+    .nav-burger span{display:block;width:20px;height:1.5px;background:#1c1c1a;transition:transform .25s,opacity .2s;}
+    .nav-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+    .nav-burger.open span:nth-child(2){opacity:0;}
+    .nav-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+    @media (max-width:900px){
+      nav{padding:0 1rem 0 1.2rem;}
+      .logo{font-size:17px;}
+      .nav-burger{display:flex;}
+      .nav-right{margin-left:auto;}
+      .lang-toggle{height:58px;padding-left:.8rem;margin-left:0;}
+      .nav-links{display:none;position:fixed;top:58px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;border-bottom:1px solid #e8e5e0;padding:.5rem 0 1rem;box-shadow:0 8px 20px rgba(0,0,0,.06);}
+      .nav-links.open{display:flex;}
+      .nav-links li a{height:auto;line-height:1.4;padding:1rem 1.4rem;font-size:12px;border-bottom:none;}
+      .nav-links li a.active{border-bottom:none;font-weight:500;}
+
+      .hero{height:auto;aspect-ratio:4/3;max-height:none;}
+      .slide{padding:1.2rem 1.2rem;}
+      .hero-dots{right:1.2rem;bottom:1.2rem;gap:8px;}
+      .dot{width:20px;}
+      .harrow{font-size:18px;padding:.6rem;}
+
+      .home-intro{flex-direction:column;gap:1.2rem;padding:2rem 1.2rem 1.8rem;}
+      .home-intro h1{font-size:28px;}
+      .home-meta{text-align:left;}
+      .section-wrap,.home-4x5{padding:2rem 1.2rem 0;}
+      .home-journal{padding:2rem 1.2rem;}
+      .home-grid-two{grid-template-columns:1fr;}
+      .gi-two{height:260px;}
+      .gi-overlay{opacity:1;}
+      .home-grid{grid-template-columns:1fr;}
+      .gi:first-child,.gi:not(:first-child){height:240px;grid-row:auto;}
+      .blog-grid{grid-template-columns:1fr;gap:2rem;}
+      .home-portrait-strip{grid-template-columns:repeat(3,1fr);}
+      .home-dr{margin:2rem 1.2rem 0;grid-template-columns:1fr;}
+
+      .page-hero{padding:2rem 1.2rem 0;}
+      .page-hero h2,.lf-intro h2,.j-intro h2,.about-text h2,.dr-page-intro h2{font-size:34px;}
+      .filter-bar,.bozkir-filter{padding:1rem 1.2rem;flex-wrap:wrap;}
+      .fbtn,.bfbtn{margin-right:1.4rem;}
+      .proj-list{padding:0 1.2rem 3rem;}
+      .proj-item{grid-template-columns:1fr;}
+      .proj-thumb{height:220px;}
+      .proj-info{padding:1.5rem;}
+      .proj-title{font-size:26px;}
+
+      .lf-intro,.j-intro{padding:2rem 1.2rem 1.8rem;}
+      .lf-grid{grid-template-columns:1fr;margin:2rem 1.2rem;}
+      .portrait-grid{grid-template-columns:repeat(2,1fr);padding:1.2rem;}
+      .j-grid{padding:1.5rem 1.2rem;grid-template-columns:1fr;gap:2rem;}
+      .about-wrap{grid-template-columns:1fr;gap:2rem;padding:2rem 1.2rem;}
+      .about-photo{max-width:320px;}
+      .dr-page-intro{grid-template-columns:1fr;gap:1.5rem;padding:2rem 1.2rem;}
+      .dr-process{grid-template-columns:1fr;padding:1.2rem;}
+      .dr-gallery{grid-template-columns:repeat(2,1fr);margin:0 1.2rem 2rem;}
+
+      .yurt-intro{padding:2.5rem 1.2rem 2rem;}
+      .yurt-intro h2{font-size:32px;}
+      .yurt-gallery{padding:0 1.2rem 3rem;}
+      .suya-intro,.bozkir-intro{padding:2.5rem 1.2rem 1.5rem;}
+      .suya-intro h2,.bozkir-intro h2{font-size:32px;}
+      .suya-gear,.bozkir-gear{grid-template-columns:1fr;gap:1.5rem;}
+      .suya-gallery{padding:1.2rem;}
+      .bozkir-gallery{grid-template-columns:1fr;margin:0 1.2rem 2rem;}
+      .amele-gallery{grid-template-columns:repeat(2,1fr);padding:1.2rem;}
+
+      .plb-img{max-width:92vw;max-height:70vh;}
+      .lb-img{max-width:96vw;max-height:75vh;}
+      .lb-prev,.lb-next,.plb-prev,.plb-next{padding:1rem .6rem;font-size:20px;}
+      .lb-prev,.plb-prev{left:0;}
+      .lb-next,.plb-next{right:0;}
+      .lb-close,.plb-close{top:1rem;right:1rem;}
+
+      footer{flex-direction:column;gap:1rem;padding:1.5rem 1.2rem;text-align:center;}
+      .flinks{gap:1.4rem;flex-wrap:wrap;justify-content:center;}
+    }
+    @media (max-width:480px){
+      .logo{font-size:15px;letter-spacing:.05em;}
+      .home-intro h1{font-size:25px;}
+      .suya-row-kare,.suya-row-son{gap:3px;}
+    }
   </style>
 </head>
 <body>
@@ -318,7 +402,7 @@
 <nav>
   <a class="logo" onclick="goPage('home')">Ahmet Kütük</a>
   <div class="nav-right">
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a onclick="goPage('home')" id="nav-home" class="active"><span class="tr">Ana Sayfa</span><span class="en">Home</span></a></li>
       <li><a onclick="goPage('projects')" id="nav-projects"><span class="tr">Projeler</span><span class="en">Projects</span></a></li>
 
@@ -331,6 +415,7 @@
       <span class="lang-sep">/</span>
       <span class="lang-btn" id="btn-en" onclick="setLang('en')">EN</span>
     </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -1417,6 +1502,15 @@
     if (e.key === 'ArrowRight') lbNext();
     if (e.key === 'Escape') closeLightbox();
   });
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('navBurger').classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  var l=document.getElementById('navLinks'),b=document.getElementById('navBurger');
+  if(!l||!b)return;
+  if(l.classList.contains('open') && !b.contains(e.target)){l.classList.remove('open');b.classList.remove('open');}
+});
 </script>
 
 </body>
